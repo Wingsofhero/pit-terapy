@@ -558,16 +558,45 @@ button {
   margin-top: clamp(32px, 4vw, 58px);
 }
 
+.profile {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
 .profile__header {
   display: flex;
   align-items: center;
   gap: clamp(16px, 2vw, 32px);
 }
 
-.profile__header img {
+.profile__portrait {
+  position: relative;
   width: clamp(90px, 10vw, 145px);
-  height: auto;
+  aspect-ratio: 1;
   flex: none;
+  overflow: hidden;
+}
+
+.profile__portrait--marek {
+  --portrait-width: 128%;
+  --portrait-top: 0%;
+}
+
+.profile__portrait--dominik {
+  --portrait-width: 151%;
+  --portrait-top: -47%;
+}
+
+.profile__portrait img {
+  position: absolute;
+  top: var(--portrait-top);
+  left: 50%;
+  width: var(--portrait-width);
+  max-width: none;
+  height: auto;
+  transform: translateX(-50%);
 }
 
 .profile__header .eyebrow {
